@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Keyrenter + AUDIA: PI Meeting Debrief, Dec 11</title>
+<style>
+:root{--ink:#333;--muted:#666;--brand:#2d2d2d;--accent:#6dce2d;--teal:#4f9e1d;--soft:#f0f9e9;--soft2:#eef8e6;--line:#e5e7eb;--bg:#f4f5f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Open Sans",Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+h1,h2,h3,.chip,.eyebrow,.num,.step-num,.big{font-family:"DM Sans",Helvetica,Arial,sans-serif}
+.hero{background:linear-gradient(120deg,#2d2d2d 0%,#3a3a3a 55%,#4f9e1d 100%);border-bottom:6px solid var(--accent);color:#fff;border-radius:20px;padding:40px 36px 36px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:36px;margin:14px 0 8px;line-height:1.2}
+.hero p{margin:0;font-size:17px;opacity:.95;max-width:640px}
+.people{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent);color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+section{background:#fff;border-radius:16px;padding:28px 30px;margin-top:22px;box-shadow:0 1px 3px rgba(31,42,55,.06)}
+h2{margin:0 0 6px;font-size:22px;color:var(--brand);display:flex;align-items:center;gap:10px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--brand)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:0 0 30px}
+.sub{color:var(--muted);margin:0 0 16px}
+.highlight{background:var(--soft2);border-left:5px solid var(--teal);border-radius:10px;padding:16px 18px;margin:8px 0 0}
+.note{background:#f3fbec;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+ul.clean{margin:8px 0 0;padding-left:20px}ul.clean li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.done{background:#dff3cf;color:#2f6610}.next{background:#f1f2f4;color:#555}.todo{background:#fff4d6;color:#7a5b00}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.step-head{display:flex;align-items:center;gap:12px}
+.step-head h3{margin:0;font-size:17px}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+.step p,.step ul{margin:8px 0 0}
+.path{font-family:"DM Sans",Helvetica,Arial,sans-serif;background:#f6f6f6;border-radius:6px;padding:1px 7px;font-weight:600;font-size:14.5px}
+.email{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:14px 16px;margin-top:10px;font-size:15px;white-space:pre-line}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.score div{border-radius:12px;padding:14px 16px}
+.score .g{background:#dff3cf}.score .y{background:#fff4d6}.score .r{background:#fdecec}
+.score strong{display:block;font-family:"DM Sans",Helvetica,Arial,sans-serif;font-size:20px}
+.footer{text-align:center;margin-top:28px;padding:28px 20px;border-radius:16px;background:#fff}
+.footer .big{font-size:20px;font-weight:700;color:var(--brand);margin:0 0 6px}
+.footer p{margin:4px 0;color:var(--muted)}.footer a{color:var(--teal);font-weight:600;text-decoration:none}
+a{color:var(--teal)}
+section,.card,.step,.highlight,.note{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+section:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(45,45,45,.10)}
+.card:hover,.step:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(79,158,29,.18);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media (max-width:640px){.hero{padding:30px 22px}.hero h1{font-size:27px}section{padding:22px 18px}.grid,.score{grid-template-columns:1fr}}
+@media print{body{background:#fff}section,.footer{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">PI Monthly Check In &bull; December 11, 2026</span>
+    <h1>Keyrenter + AUDIA: Meeting Debrief</h1>
+    <p>Thank you for a great first monthly session! Here's what we covered, what's already done, and what's next as your department heads take PI into their own hiring and team building.</p>
+    <div class="people">
+      <span class="chip">Andrew Tibert</span>
+      <span class="chip">Pamela Gravning</span>
+      <span class="chip">Deana Cartner</span>
+      <span class="chip">John Kasson Foss</span>
+      <span class="chip">Phalisia Boothe</span>
+      <span class="chip">Alina Gonzalez</span>
+      <span class="chip">Melissa Audia, AUDIA</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">&#10003;</span>Done Today</h2>
+    <div class="highlight">
+      <strong>Access updated.</strong> After the call, Alina and I updated the department heads' (leads and managers) access in the PI Administration portal to <strong>Power User</strong>. That lets each of them create and modify Job Targets and send assessments on their own. Results from assessments they send go to their default folder in PI.
+    </div>
+    <div class="highlight" style="margin-top:12px;">
+      <strong>Deana's step by step guide is ready.</strong> It covers creating or modifying a Job Target, sending the assessment, checking who has completed it, and deciding which results are worth a closer look.<br>
+      <a href="deana-hiring-guide.html"><strong>Open Deana's PI Hiring Guide &rarr;</strong></a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span>Who Was There</h2>
+    <p class="sub">Your heads of departments, the people who will lead PI in hiring going forward.</p>
+    <div class="grid">
+      <div class="card"><h3>Andrew Tibert</h3><p>Chief of Staff. Owns the PI strategy and the monthly rhythm.</p></div>
+      <div class="card"><h3>Pamela Gravning</h3><p>Head of Property Management. Your in-house PI champion.</p></div>
+      <div class="card"><h3>Deana Cartner</h3><p>Head of Maintenance. Actively hiring Maintenance Techs now.</p></div>
+      <div class="card"><h3>John Kasson Foss</h3><p>Head of Sales and Marketing. Also supervises the MidTerm property manager.</p></div>
+      <div class="card"><h3>Phalisia Boothe</h3><p>Head of Leasing. Has used PI the most on the hiring side.</p></div>
+      <div class="card"><h3>Alina Gonzalez</h3><p>Administrative Assistant. Manages PI users and access.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>What We Covered</h2>
+
+    <h3>Your account is in great shape</h3>
+    <ul class="clean">
+      <li>Keyrenter has the healthiest PI account we support, thanks to the foundation Amber built.</li>
+      <li>Alina's Dec 3 roster cleanup is done: people who left were removed and the right people were added.</li>
+    </ul>
+
+    <h3>Reading profiles and relationships</h3>
+    <ul class="clean">
+      <li>We looked at Andrew's Maverick pattern: confident, fast paced, a self starter who leads through people.</li>
+      <li>The <strong>Relationship Guide</strong> (<span class="path">Inspire &gt; People</span>) for Andrew and Deana showed how they complement each other. Andrew starts the conversation and brings the big ideas. Deana translates them into structure and detail. Watch for Andrew dominating the agenda, and slow down when they disagree.</li>
+      <li>Use it any time there's friction within or across departments. It works best shared openly with both people.</li>
+    </ul>
+
+    <h3>Building Job Targets</h3>
+    <ul class="clean">
+      <li>Build or adjust every target with at least two people: the hiring manager, plus a team member and/or HR. The people doing the work know best what success looks like.</li>
+      <li>Three ways to build one: the questionnaire, a PI benchmark from the title or job description, or the profile of an employee who's great in the role (like April for an assistant leasing role).</li>
+      <li>Keep targets balanced. Small moves to the bars change which profiles you attract.</li>
+      <li>The <strong>Maintenance Tech</strong> target leans collaborative and reserved, looking for Specialist, Controller or Guardian profiles. Andrew noted the collaborative lean came from Deana and Rodney's instincts, and it fits a team that needs people working within Deana's systems.</li>
+    </ul>
+
+    <h3>Sending assessments and reviewing results</h3>
+    <ul class="clean">
+      <li>Send by link, with the same wording across the company. Andrew and the department heads will agree on that wording.</li>
+      <li>The <strong>Behavioral Match</strong> score is out of 10. A common rule of thumb is to set aside 6 or below to save interview time; your team decides the cutoff.</li>
+      <li>For Maintenance Tech, Deana can give the job link to Bridget at Summit for every candidate, or send it herself only to the candidates she screens in.</li>
+      <li>Run the Relationship Guide on a strong candidate and their future manager to flag potential friction early and shape interview questions.</li>
+      <li>Once someone is hired, move them from Candidate to Employee in PI so they're included in team tools.</li>
+    </ul>
+
+    <h3>Team building ideas</h3>
+    <ul class="clean">
+      <li>Pamela already uses PI in onboarding, when pairing new teammates, and in yearly refreshers. She's a natural partner for the other departments.</li>
+      <li>A team view places everyone's profile on one circle, so you can see whether a team is balanced or everyone sits in the same spot. The team's profiles can also be run through AI for ideas.</li>
+      <li>A PI Guess Who game makes a fun 15 to 20 minute leadership or department meeting activity.</li>
+      <li><strong>For next week's quarterly reviews:</strong> <span class="path">Inspire &gt; Managers</span> has the Management Strategy Guide and Coaching Guide for each person, which help shape the conversation.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Action Items</h2>
+    <table>
+      <thead><tr><th style="width:24%">Owner</th><th>Action</th><th style="width:16%">Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Alina and Melissa</strong></td><td>Update department heads to Power User in PI Administration</td><td><span class="pill done">Done</span></td></tr>
+        <tr><td><strong>Melissa</strong></td><td>Send Deana a step by step hiring guide</td><td><span class="pill done">Done</span></td></tr>
+        <tr><td><strong>Melissa</strong></td><td>Email the PI Guess Who game</td><td><span class="pill todo">To do</span></td></tr>
+        <tr><td><strong>Melissa</strong></td><td>Send the invite for our January meeting (monthly on the second Friday)</td><td><span class="pill done">Done</span></td></tr>
+        <tr><td><strong>Deana</strong></td><td>Send the Maintenance Tech assessment link, through Bridget at Summit or directly to screened candidates</td><td><span class="pill next">Next</span></td></tr>
+        <tr><td><strong>Andrew and department heads</strong></td><td>Agree on standard wording for assessment emails, used company wide</td><td><span class="pill next">Next</span></td></tr>
+        <tr><td><strong>Alina</strong></td><td>Review the assessment invitation links and retire any that are no longer needed, like the older Friends and Family link</td><td><span class="pill next">Next</span></td></tr>
+        <tr><td><strong>Department heads</strong></td><td>Move new hires from Candidate to Employee in PI</td><td><span class="pill next">Ongoing</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Next Month</h2>
+    <div class="highlight" style="margin-bottom:14px;"><strong>Friday, January 8, 2027, 10:00 to 11:00 AM Mountain</strong> (11:00 AM to 12:00 PM Central) on Zoom. The invite is on your calendars and repeats monthly on the second Friday.</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Heads of Departments Team View</h3>
+        <p>Look at all your profiles together as a leadership team, with Andrew, Deana and John included now that they're on the team. See where you're balanced and where you overlap.</p>
+      </div>
+      <div class="card">
+        <h3>Then, Department by Department</h3>
+        <p>Each department head can run the same exercise with their own team, and we'll walk through the insights together.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px;">We'll keep meeting monthly while everyone gets comfortable, then move to quarterly check ins.</p>
+  </section>
+
+  <div class="footer">
+    <p class="big">Great session, team!</p>
+    <p>Questions anytime, big or small, just reach out.</p>
+    <p style="margin-top:14px;"><strong style="color:var(--ink);">Melissa Audia</strong><br>EVP Finance &amp; Administration, AUDIA<br>
+      <a href="mailto:maudia@goAUDIA.com">maudia@goAUDIA.com</a> &bull; 702.468.4638</p>
+  </div>
+</div>
+</body>
+</html>

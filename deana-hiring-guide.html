@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Deana's PI Hiring Guide | Keyrenter + AUDIA</title>
+<style>
+:root{--ink:#333;--muted:#666;--brand:#2d2d2d;--accent:#6dce2d;--teal:#4f9e1d;--soft:#f0f9e9;--soft2:#eef8e6;--line:#e5e7eb;--bg:#f4f5f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Open Sans",Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 56px}
+h1,h2,h3,.chip,.eyebrow,.num,.step-num,.big{font-family:"DM Sans",Helvetica,Arial,sans-serif}
+.hero{background:linear-gradient(120deg,#2d2d2d 0%,#3a3a3a 55%,#4f9e1d 100%);border-bottom:6px solid var(--accent);color:#fff;border-radius:20px;padding:40px 36px 36px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:36px;margin:14px 0 8px;line-height:1.2}
+.hero p{margin:0;font-size:17px;opacity:.95;max-width:640px}
+.people{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent);color:#fff;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+section{background:#fff;border-radius:16px;padding:28px 30px;margin-top:22px;box-shadow:0 1px 3px rgba(31,42,55,.06)}
+h2{margin:0 0 6px;font-size:22px;color:var(--brand);display:flex;align-items:center;gap:10px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--brand)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:0 0 30px}
+.sub{color:var(--muted);margin:0 0 16px}
+.highlight{background:var(--soft2);border-left:5px solid var(--teal);border-radius:10px;padding:16px 18px;margin:8px 0 0}
+.note{background:#f3fbec;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+ul.clean{margin:8px 0 0;padding-left:20px}ul.clean li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.done{background:#dff3cf;color:#2f6610}.next{background:#f1f2f4;color:#555}.todo{background:#fff4d6;color:#7a5b00}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.step-head{display:flex;align-items:center;gap:12px}
+.step-head h3{margin:0;font-size:17px}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+.step p,.step ul{margin:8px 0 0}
+.path{font-family:"DM Sans",Helvetica,Arial,sans-serif;background:#f6f6f6;border-radius:6px;padding:1px 7px;font-weight:600;font-size:14.5px}
+.email{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:14px 16px;margin-top:10px;font-size:15px;white-space:pre-line}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.score div{border-radius:12px;padding:14px 16px}
+.score .g{background:#dff3cf}.score .y{background:#fff4d6}.score .r{background:#fdecec}
+.score strong{display:block;font-family:"DM Sans",Helvetica,Arial,sans-serif;font-size:20px}
+.footer{text-align:center;margin-top:28px;padding:28px 20px;border-radius:16px;background:#fff}
+.footer .big{font-size:20px;font-weight:700;color:var(--brand);margin:0 0 6px}
+.footer p{margin:4px 0;color:var(--muted)}.footer a{color:var(--teal);font-weight:600;text-decoration:none}
+a{color:var(--teal)}
+section,.card,.step,.highlight,.note{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+section:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(45,45,45,.10)}
+.card:hover,.step:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(79,158,29,.18);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media (max-width:640px){.hero{padding:30px 22px}.hero h1{font-size:27px}section{padding:22px 18px}.grid,.score{grid-template-columns:1fr}}
+@media print{body{background:#fff}section,.footer{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Predictive Index Hiring Guide &bull; December 2026</span>
+    <h1>Deana's PI Hiring Guide</h1>
+    <p>Everything we walked through on Friday, step by step: building or adjusting a Job Target, sending the assessment, checking who has finished, and deciding which results are worth a closer look.</p>
+    <div class="people">
+      <span class="chip">Deana Cartner, Head of Maintenance</span>
+      <span class="chip">Melissa Audia, AUDIA</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">&#10003;</span>Your Access Is Ready</h2>
+    <div class="highlight">
+      After our call, Alina and I updated your access in PI to <strong>Power User</strong>. That lets you create and modify Job Targets and send assessments yourself. Results from assessments you send land in your default folder in PI. If anything below looks grayed out or missing, let Alina or me know.
+    </div>
+    <p style="margin-top:14px;">Log in anytime at <strong>app.predictiveindex.com</strong>. Your home page is the <span class="path">Dashboard</span>, where you'll see <strong>Recent Job Activity</strong> and <strong>Recently Completed</strong> assessments.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span>Open Your Job</h2>
+    <p class="sub">Everything for a role lives on its job page.</p>
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>Find the job</h3></div>
+      <p>On the <span class="path">Dashboard</span>, under <strong>Recent Job Activity</strong>, click the job title, for example <strong>Maintenance Tech</strong>. If you don't see it there, click <strong>View All</strong>.</p>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">2</span><h3>Get to know the page</h3></div>
+      <ul class="clean">
+        <li><strong>Overview tab:</strong> the Behavioral Target, the <strong>Modify Target</strong> button, and the list of candidates with their match scores.</li>
+        <li><strong>Job Report tab:</strong> the target profiles and job characteristics. You can download this as a packet to share with anyone helping you interview.</li>
+        <li><strong>Invite Candidates to Apply:</strong> the job's own assessment link, with a <strong>Copy</strong> button.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Create or Modify a Job Target</h2>
+    <p class="sub">The Job Target describes the behaviors the role needs. Candidates are scored against it.</p>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>Bring at least one other person</h3></div>
+      <p>Build or adjust a target with at least two people: you as the hiring manager, plus someone who does the job well on your team and/or Alina or Andrew. The people closest to the work know best what success looks like. I'm happy to join and guide.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">2</span><h3>To adjust an existing target</h3></div>
+      <p>Open the job, stay on the <strong>Overview</strong> tab, and click <strong>Modify Target</strong> under Behavioral Target. Drag the bars toward the side the role needs:</p>
+      <ul class="clean">
+        <li><strong>Collaborative or Independent</strong></li>
+        <li><strong>Reserved or Sociable</strong></li>
+        <li><strong>Driving or Steady</strong></li>
+        <li><strong>Flexible or Precise</strong></li>
+      </ul>
+      <p>Save your changes. Even a small move changes which reference profiles the target looks for, so check the <strong>Job Report</strong> tab afterward. The job characteristics there are set by PI from your bars and can't be edited directly.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">3</span><h3>To create a new job</h3></div>
+      <p>Click <strong>Create a New Job</strong> (top right), name the job, then set the target using one of three ways:</p>
+      <ul class="clean">
+        <li><strong>The questionnaire:</strong> answer questions about the role, and PI builds the target. This is what you did with Amber.</li>
+        <li><strong>A PI benchmark:</strong> type in the job title or upload the job description, and PI suggests a target based on similar roles.</li>
+        <li><strong>A great employee's profile:</strong> choose someone whose work style is exactly what you want, and PI uses their pattern.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <strong>Your Maintenance Tech target today:</strong> moderately collaborative and reserved. It looks for <strong>Specialist, Controller or Guardian</strong> profiles: precise, detail oriented people who work within the systems you've built. As Andrew noted, that collaborative streak fits how your team runs.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Send the Assessment</h2>
+    <p class="sub">It takes candidates about 3 to 5 minutes, with no right or wrong answers.</p>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>Copy the job's link (recommended)</h3></div>
+      <p>Open the job. Next to <strong>Invite Candidates to Apply</strong>, click <strong>Copy</strong>. Anyone who completes the assessment from this link is automatically tied to that job, so their match score is ready for you.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">2</span><h3>Decide who sends it</h3></div>
+      <ul class="clean">
+        <li><strong>Through Summit:</strong> give the link to Bridget once, as the standing link every candidate completes before an interview.</li>
+        <li><strong>Yourself:</strong> screen the resumes Summit sends, then send the link only to the candidates you want to interview. This saves everyone time on people you won't move forward.</li>
+      </ul>
+      <p>Either way works. It's your call.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">3</span><h3>Paste it into your email</h3></div>
+      <p>Use the same wording everyone at Keyrenter uses (Andrew can confirm the final version). Here's a starting point:</p>
+      <div class="email">Hi [Name],
+
+Thank you for your interest in the Maintenance Tech role at Keyrenter Denver. As part of our process, we ask every candidate to complete a short Predictive Index behavioral assessment before the interview. It's a tool our company uses to understand how people naturally like to work.
+
+It takes about 3 to 5 minutes, and there are no right or wrong answers. Please complete it here: [paste link]
+
+Thank you, and we look forward to talking with you.
+Deana</div>
+    </div>
+
+    <div class="note">
+      <strong>Other ways to send:</strong> the <strong>Send Assessments</strong> button (top right) opens the Assessment Center, where you can choose <strong>Invite by Email</strong> or <strong>Invite by Link</strong>. The job's own link above is the simplest for hiring.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Check Who Has Completed It</h2>
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>From the Dashboard</h3></div>
+      <p>Scroll to <strong>Recently Completed</strong>. You'll see each person's name and the job they assessed for. Click <strong>View All</strong> to see more.</p>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">2</span><h3>From the job</h3></div>
+      <p>Open the job. Under <strong>Assessment Results</strong>, the <strong>Candidates</strong> list shows everyone who completed it, with their <strong>Behavioral Match</strong> score, reference profile and the date. Click a column heading to sort, for example by match score.</p>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">3</span><h3>Watch your email</h3></div>
+      <p>Depending on your settings, PI may also email you when an assessment is completed. If not, make it a habit to check the Dashboard a couple of times a week while you're hiring.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>Worth Exploring, or Pass?</h2>
+    <p class="sub">The <strong>Behavioral Match</strong> score is out of 10 and shows how closely the candidate's natural style fits your Job Target.</p>
+    <div class="score">
+      <div class="g"><strong>8 to 10</strong>Strong fit. Move forward and read their report before the interview.</div>
+      <div class="y"><strong>7</strong>Worth a closer look. Read the report and decide.</div>
+      <div class="r"><strong>6 or below</strong>Usually pass, to save interview time. That was my rule of thumb in HR; your team decides.</div>
+    </div>
+
+    <h3>Before you decide, check these</h3>
+    <ul class="clean">
+      <li><strong>Reference profile:</strong> is it one of the target profiles for the role? For Maintenance Tech that's Specialist, Controller or Guardian.</li>
+      <li><strong>The Behavioral Report:</strong> click their name and read how they like to work. Does it match what the role needs day to day?</li>
+      <li><strong>Fit with you:</strong> for strong candidates, use the <strong>Relationship Guide</strong> (on the job page under "See candidates' 1:1 fit", or <span class="path">Inspire &gt; People &gt; Relationship Guide</span>) with you and the candidate. It shows where you'll click and where you may clash, and gives you great interview questions.</li>
+      <li><strong>A better fit elsewhere?</strong> A candidate who doesn't fit one role may fit another. Alina or I can show you how to compare them against a different job.</li>
+    </ul>
+    <div class="note">
+      <strong>Remember:</strong> PI shows natural work style, not skill, experience or character. Use it alongside the resume, the interview and references, never as the only reason to hire or pass.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>After You Hire</h2>
+    <p>Once someone accepts the offer, change them in PI from <strong>Candidate</strong> to <strong>Employee</strong>. That keeps your team's profiles together for one on ones, the Relationship Guide and team exercises. Alina can help if you don't see the option.</p>
+  </section>
+
+  <div class="footer">
+    <p class="big">You've got this, Deana!</p>
+    <p>Questions anytime, big or small. We can also hop on a quick Zoom and walk through your first one together.</p>
+    <p style="margin-top:14px;"><strong style="color:var(--ink);">Melissa Audia</strong><br>EVP Finance &amp; Administration, AUDIA<br>
+      <a href="mailto:maudia@goAUDIA.com">maudia@goAUDIA.com</a> &bull; 702.468.4638</p>
+  </div>
+</div>
+</body>
+</html>
